@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b805e257003228709408aef2be4c161a3366c6bcb9f55f1ab6e75e861313a7e7",
-      "source": {
-        "revision": "4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01",
-        "path": "README.md",
-        "sha256": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7",
-        "authors": [
-          "Paul Erdős",
-          "Miklós Simonovits"
-        ],
-        "locator": "Section III, item 2, equation (3), author-archive PDF page 6, under “some of our favourite joint problems”. The upper-bound credit continues on PDF page 7.",
-        "prior_credit": "Kővári, Sós and Turán conjectured the same lower-bound order for square zero–one matrices and established the general upper bound. Erdős reported an independent upper bound of the same order. W. G. Brown and, independently, Paul Erdős, Alfréd Rényi and Vera T. Sós established the sharp asymptotic for the four-cycle. Brown constructed the matching-order lower bound for part size three, and Zoltán Füredi obtained the matching leading upper bound."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $r\\ge 2$, do there exist a real constant $c_r>0$ and an integer $N_r\\ge 1$ such that for every integer $n\\ge N_r$,\n$$\\operatorname{ex}(n,K_{r,r})>c_r n^{2-1/r}\\,?$$\nEquivalently, must there be a $K_{r,r}$-free graph with exactly $n$ vertices and more than $c_r n^{2-1/r}$ edges for every sufficiently large $n$?",
@@ -36,7 +23,44 @@
           "title": "平衡完全二部图的对角 Zarankiewicz 问题",
           "value": "此题问经典上界的指数对每个固定的相同部大小是否都能达到。形式化明确给出正常数和门槛对部大小的依赖，使证明与反驳都可针对任意有限简单图核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r 等于二是四环，r 等于三是 Thomsen 图。r 等于一时禁图是一条边，极值数恒为零。门槛允许略去 n 小于 2r 的有限初段。",
+        "correspondence": {
+          "conclusion": "每个满足门槛的 n 均有恰好 n 个顶点的图，其不含普通子图意义下的 K(r,r)，且无向边数严格超过指定幂乘以 c。",
+          "correspondence": "f 等于极值数加一。若原下界使用 c，由于 n 的指定幂无界，增大门槛可使减去一后的极值数仍严格超过使用 c 的一半所得的下界。反向由加一立即得到。有限图的极值可由一个图达到。",
+          "definitions": "原文的 f 是强制所禁子图出现的最小边数。冻结稿用不含该子图的最大边数表述。Lean 以 Fin n 上的简单图、跨部邻接及边集基数表述同一极值关系。",
+          "hypotheses": "r 为至少二的整数，c 为严格正的实数，N 至少为一。固定 r 后选择 c 和 N，再考虑所有 n 至少为 N。",
+          "reviewer": "site-review-GcmRryGVJPzcuC-KDP7QZZbotRpZ5BC69edTc5nUQgA",
+          "scope": "审核对应 Erdős 题库第 714 题及 1981 年式 (3)。一般二部禁图的渐近常数与立方体的下界分别是同一节的式 (1) 和式 (2)。",
+          "source_statement": "1981 年作者存档第 6 页第 III 节第 2 项式 (3) 的原问是 “Is it true that” 后接 $f(n;K(r,r))>cn^{2-1/r}$。第 7 页给出该阶上界的归功。"
+        },
+        "dependencies": "原始问题以 1981 年作者存档 PDF 为准，图和计数由 Mathlib 的 SimpleGraph、嵌入、边集基数和实数幂承载。本次做固定源码的数学审读。",
+        "domains": "r 与 n 用自然数，约束分别为 r 至少为二、n 至少为正门槛。宿主图恰有 n 个顶点。幂、除法与严格边数比较在实数中。",
+        "evidence": {
+          "audit_sha256": "cfe578a3007ea403ee02dea6b86e798869f450089f383cc4e9d38c84625fb2b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c466b87629b113cb4c3fd6f4a531c980eff48e436d3c64ee23dd6d04c551b8a"
+        },
+        "nonvacuity": "每个 r 的整数尾段无限。空图说明避禁条件可满足，严格正的幂下界说明空图与固定边数无法完成要求。r 等于四也属于所要求的域。",
+        "preparer": "site-publication-4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01",
+        "reviewer": "site-review-GcmRryGVJPzcuC-KDP7QZZbotRpZ5BC69edTc5nUQgA",
+        "source_sha256": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7",
+        "target_digest": "b805e257003228709408aef2be4c161a3366c6bcb9f55f1ab6e75e861313a7e7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Miklós Simonovits"
+        ],
+        "locator": "Section III, item 2, equation (3), author-archive PDF page 6, under “some of our favourite joint problems”. The upper-bound credit continues on PDF page 7.",
+        "path": "README.md",
+        "prior_credit": "Kővári, Sós and Turán conjectured the same lower-bound order for square zero–one matrices and established the general upper bound. Erdős reported an independent upper bound of the same order. W. G. Brown and, independently, Paul Erdős, Alfréd Rényi and Vera T. Sós established the sharp asymptotic for the four-cycle. Brown constructed the matching-order lower bound for part size three, and Zoltán Füredi obtained the matching leading upper bound.",
+        "revision": "4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01",
+        "sha256": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7"
+      },
+      "state": "ready",
+      "target_digest": "b805e257003228709408aef2be4c161a3366c6bcb9f55f1ab6e75e861313a7e7"
     }
   }
 }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r 等于二仍在域内，对应四环。r 等于一时禁图是一条边，极值数恒为零，属于范围外的退化情形。",
+      "clause": "part-size",
+      "conclusion": "要肯定原题，必须对域内每一个 r 得到相应的严格下界。",
+      "definitions": "r 是所禁完全二部图每一部的顶点数，两部使用同一个参数。",
+      "dependencies": "这段只使用自然数及其通常次序，随后用实数中的 r 定义指数。",
+      "hypotheses": "原文式 (3) 的非平凡范围是 r 至少为二，与本题及目录所列范围一致。",
+      "nonvacuity": "r 等于二和三均满足前提，r 等于四同样进入待证明的量词范围。",
+      "quantifiers": "最外层量化每个固定整数 r，随后才选择该 r 所用的常数和门槛。",
+      "scope_and_credit": "1981 年第 III 节第 2 项式 (3) 为本题定位，原文把这一组题列作与 Simonovits 的共同问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "门槛处 n 等于 N 也受约束。有限多个小 n 可通过增大 N 排除。",
+      "clause": "eventual-quantifiers",
+      "conclusion": "任给满足 N ≤ n 的 n，目标要求存在一个达到同一下界系数的图。",
+      "definitions": "c 表示实数下界系数，N 表示宿主图顶点数的自然数门槛。",
+      "dependencies": "Lean 的嵌套存在式和合取保留了两项见证与任意 n 的先后顺序。",
+      "hypotheses": "系数严格正且 N 至少为一，允许按 r 调整这两项。",
+      "nonvacuity": "任意自然数门槛之后都有无限多个 n，且 c 严格为正。",
+      "quantifiers": "存在 c 和 N 的量词位于 r 之后、n 之前，同一对 c 和 N 适用于这个 r 的整个整数尾段。",
+      "scope_and_credit": "这把原式 (3) 的渐近约定展开为对每个 r 独立选择的常数与门槛。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 小于 2r 时无此嵌入。n 等于 2r 时定义允许用尽所有宿主顶点。",
+      "clause": "biclique-copy",
+      "conclusion": "该谓词表达普通子图意义下的完全二部图副本，部内边可以存在。",
+      "definitions": "两个 Fin r 的不交和各提供 r 个位置。嵌入的单射性保证全部 2r 个顶点互异。",
+      "dependencies": "Fin、Sum、嵌入和 SimpleGraph.Adj 直接实现原文的顶点与邻接关系。",
+      "hypotheses": "G 是有限无向简单图，邻接只要求所指定的每条跨部边存在。",
+      "nonvacuity": "例如 n 至少为 2r 时完全图满足副本谓词，空图在 r 至少为二时避开副本。",
+      "quantifiers": "存在一个共同的嵌入，对左部和右部的每一对索引都要求邻接。",
+      "scope_and_credit": "作者存档第 6 页第 III 节开头明确使用子图。两部等大限制的是所禁副本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可以通过加孤立点取得精确顶点数，新增顶点不会参与任何 r 至少为二的副本。",
+      "clause": "extremal-witness",
+      "conclusion": "极值数达到最大值。因此最大边数的严格下界与存在一个达到严格下界的图等价。",
+      "definitions": "Fin n 恰有 n 个顶点。任意 n 顶点有限简单图都可以重标号为这种宿主。",
+      "dependencies": "edgeSet 的有限集合基数给出无向边数，比较时转换为实数。",
+      "hypotheses": "带标签的有限简单图集合有限，空图使满足禁图条件的子集合非空。",
+      "nonvacuity": "图的避禁条件本身有见证，正系数的边数下界才要求额外的构造。",
+      "quantifiers": "G 的存在量词在 n 之后。同一个 G 同时满足避开副本与边数下界。",
+      "scope_and_credit": "该见证形式等价于 Erdős 式 (3) 的极值下界，覆盖任意有限简单宿主图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r 等于二时指数为 3/2，r 等于三时为 5/3，两个边界检验均与已知结果吻合。",
+      "clause": "real-exponent",
+      "conclusion": "将大于号写成反向的小于号，保留边数严格超过 c 乘以指定幂的含义。",
+      "definitions": "实数转换使除法为实数除法，幂的底数和指数都按实数解释。",
+      "dependencies": "实数幂和边集基数的转换保留了单位为边的精确比较。",
+      "hypotheses": "r 至少为二使分母为正，n 至少为一使幂的底数为正。",
+      "nonvacuity": "对于 r 至少为二，指数至少为 3/2，因而一条固定边无法支撑整个尾段。",
+      "quantifiers": "同一个严格正的 c 用于固定 r 的全部 n，边数来自各 n 对应的见证图。",
+      "scope_and_credit": "指数与 1981 年式 (3) 一致。Kővári、Sós 和 Turán 在 1954 年给出相同阶的上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c466b87629b113cb4c3fd6f4a531c980eff48e436d3c64ee23dd6d04c551b8a",
+  "repository": "lean4human/L4H-20261216-073406-6D59-DiagonalZarankiewiczForBalancedCompleteBipartiteGraphs",
+  "reviewer_operation": "site-review-GcmRryGVJPzcuC-KDP7QZZbotRpZ5BC69edTc5nUQgA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐段对照固定稿与原文。1981 年存档第 6 页第 III 节定义 f 并在第 2 项式 (3) 提出此下界，第 7 页把上界归功于 Kővári、Sós、Turán 和 Erdős。\n\n冻结提交 4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01 从 a904f4af16b8a648852bacfd2d648e45ec2378e2 增补来源归功和中文分节，英文数学题面逐字相同。同一固定提交的 GitHub README 与 Target.lean 字节均与本地原件一致。管理详情第 3 版与初次编号请求的两种语言题名、题面、假设和来源逐字匹配。每种语言的 9 处题面公式和 10 处假设公式通过 KaTeX 0.19.1 的严格解析。译文的量词、否定、指数、严格比较、部内边、单位差和参数依赖一致。\n\n1954 年第 50 页式 (1.3) 处理矩阵 r 等于二，第 56 页式 (6.1) 提出 r 大于二的同阶下界，且明说常数可依赖 j。第 50 页脚注把更早的精确矩阵阈值问题追到 Zarankiewicz 1951 年第 101 题。方阵给出两部等大的二部图。对任意充分大的宿主顶点数 n，用边长为 n/2 向下取整的方阵，再用孤立点补齐。反向在 n 顶点图中切取至少一半的边，再加零行和零列补成 n 阶方阵。两向都只改变下界常数和门槛。Erdős 1964 年第 33 页在 K(k,k) 上界后提出 f₁(n;2k,k²) 的下界。对二部图，2k 个顶点承载 k² 条边迫使两部各 k 个且跨部边齐全，故最大割保留至少一半边即可恢复该阶的等价性。1981 年为所选版本的来源年份。论文由 Erdős 单独署名，该处把问题列为与 Simonovits 的共同问题。\n\nBrown 1966 年第 3 节与 Erdős、Rényi、Sós 1966 年第 219 页推论 2 分别建立 r 等于二的渐近式。r 等于三的下界见 Brown 第 2 节，匹配上界见 Füredi 1996 年及 Füredi–Simonovits 的 arXiv:1306.5167v2 定理 3.18。题库第 714 页将后一组 1966 年作者误连至 r 等于三，所载原论文只支持这里的四环归功。两种已解特例的渐近主项系数均为二分之一。定理 2.26 的随机删边法给出一般 r 的指数 2−2/(r+1)，严格低于目标指数。当 r 等于四时，Brown 的三乘三无副本图同时避开四乘四，给出指数 5/3 的下界。\n\n核读 Tang–Zhao arXiv:2608.11554v1 第 1 节式 (2) 后和 Bukh arXiv:2107.04167v3 定理 1。按 Bukh 的记号，较大一部 t 须满足 $t>9^s s^{4s^{2/3}}$，其中 s 是较小一部。Chen、Liu、Yang、Ye arXiv:2510.07997v3 定理 1.3 与推论 1.6 的阈值也要求较大一部充分大，后者另处理指定部的 Zarankiewicz 数。Mubayi arXiv:2609.32937v1 定理 2.1 改进密度至少二分之一时的子图出现条件，给出上界方向。arXiv:2608.26603 的改进落在五个有限矩阵尺寸。这些固定版本中，已核实的对角匹配指数是 r 等于二和三，r 至少为四的完整下界仍缺解答证据。管理引文保留这些论文作为出处或部分成果，未把它们标为完整解答。\n\n编号请求和第 3 版管理详情均保存 collection 类的 erdos-problems，公开目录也识别这个键，并可见采用「埃尔德什问题」的中文显示。该编号请求的中文显示为「Erdős 问题」，二者使用同一分类键。graph-theory、research-paper、open-question 对应题面与所选来源。",
+  "source_digest": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7",
+  "target_id": "proposition"
+}
