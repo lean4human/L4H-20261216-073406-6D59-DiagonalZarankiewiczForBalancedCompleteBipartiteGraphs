@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-073406-6D59-DiagonalZarankiewiczForBalancedCompleteBipartiteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b805e257003228709408aef2be4c161a3366c6bcb9f55f1ab6e75e861313a7e7",
+      "source": {
+        "revision": "a904f4af16b8a648852bacfd2d648e45ec2378e2",
+        "path": "README.md",
+        "sha256": "5c1e2a9696c2897cf52fe3ed00cfe72d62eea1dae92131090de0e8a10e82eee1",
+        "authors": [
+          "Paul Erdős",
+          "Miklós Simonovits"
+        ],
+        "locator": "Section III, item 2, equation (3), author-archive PDF page 6, under “some of our favourite joint problems”. The upper-bound credit continues on PDF page 7.",
+        "prior_credit": "Kővári, Sós and Turán conjectured the same lower-bound order for square zero–one matrices and established the general upper bound. Erdős reported an independent upper bound of the same order. W. G. Brown and, independently, Paul Erdős, Alfréd Rényi and Vera T. Sós established the sharp asymptotic for the four-cycle. Brown constructed the matching-order lower bound for part size three, and Zoltán Füredi obtained the matching leading upper bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 2$, do there exist a real constant $c_r>0$ and an integer $N_r\\ge 1$ such that for every integer $n\\ge N_r$,\n$$\\operatorname{ex}(n,K_{r,r})>c_r n^{2-1/r}\\,?$$\nEquivalently, must there be a $K_{r,r}$-free graph with exactly $n$ vertices and more than $c_r n^{2-1/r}$ edges for every sufficiently large $n$?",
+          "title": "The diagonal Zarankiewicz problem for balanced complete bipartite graphs",
+          "value": "The question asks whether the classical upper exponent is sharp for every fixed equal part size. The formal statement makes the dependence of both constants on the part size explicit and lets a proposed answer be checked on arbitrary finite simple graphs."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 2$，是否存在实数常数 $c_r>0$ 和整数 $N_r\\ge 1$，使得对每个整数 $n\\ge N_r$ 都有\n$$\\operatorname{ex}(n,K_{r,r})>c_r n^{2-1/r}\\,?$$\n等价地，对每个充分大的 $n$，是否都存在一个恰有 $n$ 个顶点且不含 $K_{r,r}$ 的图，其边数超过 $c_r n^{2-1/r}$？",
+          "title": "平衡完全二部图的对角 Zarankiewicz 问题",
+          "value": "此题问经典上界的指数对每个固定的相同部大小是否都能达到。形式化明确给出正常数和门槛对部大小的依赖，使证明与反驳都可针对任意有限简单图核验。"
+        }
+      }
+    }
+  }
 }
