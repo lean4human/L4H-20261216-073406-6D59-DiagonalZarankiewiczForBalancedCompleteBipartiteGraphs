@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 2$",
+      "id": "part-size",
+      "lean_fragment": "∀ r : ℕ, 2 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist a real constant $c_r>0$ and an integer $N_r\\ge 1$ such that for every integer $n\\ge N_r$,",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy in a host graph consists of $2r$ distinct vertices grouped into two parts with all cross edges present. Edges within the parts of the host graph are allowed.",
+      "id": "biclique-copy",
+      "lean_fragment": "∃ f : (Fin r ⊕ Fin r) ↪ Fin n,\n    ∀ i j : Fin r, G.Adj (f (Sum.inl i)) (f (Sum.inr j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, must there be a $K_{r,r}$-free graph with exactly $n$ vertices and more than $c_r n^{2-1/r}$ edges for every sufficiently large $n$?",
+      "id": "extremal-witness",
+      "lean_fragment": "∃ G : SimpleGraph (Fin n),\n        ¬ Erdos714.ContainsBalancedBiclique r G ∧\n        c * (n : ℝ) ^ ((2 : ℝ) - 1 / (r : ℝ)) < (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{ex}(n,K_{r,r})>c_r n^{2-1/r}\\,?$$",
+      "id": "real-exponent",
+      "lean_fragment": "c * (n : ℝ) ^ ((2 : ℝ) - 1 / (r : ℝ)) < (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement places both constants after the choice of the common part size and asks for a finite simple graph on each subsequent vertex count. It expresses the forbidden copy by an injective placement of its two parts and counts each undirected edge once.",
+      "credit": "Erdős presented the 1981 formulation among his joint problems with Miklós Simonovits. Kővári, Sós and Turán had conjectured the lower-bound order for square zero–one matrices in 1954. They and, independently, Erdős established the upper-bound order. Brown and, independently, Erdős, Rényi and Sós obtained the four-cycle asymptotic. Brown supplied the three-by-three lower bound, and Füredi proved the matching upper bound.",
+      "motivation": "For each fixed equal part size, the question asks whether graphs avoiding that complete bipartite subgraph can attain the growth rate of the classical upper bound at every sufficiently large vertex count.",
+      "statement": "For every integer $r\\ge 2$, do there exist a real constant $c_r>0$ and an integer $N_r\\ge 1$ such that for every integer $n\\ge N_r$,\n$$\\operatorname{ex}(n,K_{r,r})>c_r n^{2-1/r}\\,?$$\nEquivalently, must there be a $K_{r,r}$-free graph with exactly $n$ vertices and more than $c_r n^{2-1/r}$ edges for every sufficiently large $n$?",
+      "title": "The diagonal Zarankiewicz problem for balanced complete bipartite graphs"
+    },
+    "zh": {
+      "contribution": "Lean 在选定共同的部大小之后引入正系数和顶点数门槛，并要求对门槛之后的每个顶点数给出有限简单图。命题用单射放置所禁子图的两部，每条无向边计一次。",
+      "credit": "Erdős 在 1981 年把这一表述列入与 Miklós Simonovits 的共同问题。Kővári、Sós 和 Turán 于 1954 年提出方形零一矩阵版本的下界猜想并给出上界。Erdős 独立得到同阶上界。Brown 与 Erdős、Rényi、Sós 分别独立求得四环的渐近式。每侧三个顶点的匹配下界来自 Brown，匹配上界来自 Füredi。",
+      "motivation": "固定完全二部图每一部的大小后，本题问对每个充分大的顶点数，避开该子图的图能否达到经典上界的增长阶。",
+      "statement": "对每个整数 $r\\ge 2$，是否存在实数常数 $c_r>0$ 和整数 $N_r\\ge 1$，使得对每个整数 $n\\ge N_r$ 都有\n$$\\operatorname{ex}(n,K_{r,r})>c_r n^{2-1/r}\\,?$$\n等价地，对每个充分大的 $n$，是否都存在一个恰有 $n$ 个顶点且不含 $K_{r,r}$ 的图，其边数超过 $c_r n^{2-1/r}$？",
+      "title": "平衡完全二部图的对角 Zarankiewicz 问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-073406-6D59-DiagonalZarankiewiczForBalancedCompleteBipartiteGraphs",
+  "review_scope": {
+    "boundary_cases": "r 等于二是四环，r 等于三是 Thomsen 图。r 等于一时禁图是一条边，极值数恒为零。门槛允许略去 n 小于 2r 的有限初段。",
+    "correspondence": {
+      "conclusion": "每个满足门槛的 n 均有恰好 n 个顶点的图，其不含普通子图意义下的 K(r,r)，且无向边数严格超过指定幂乘以 c。",
+      "correspondence": "f 等于极值数加一。若原下界使用 c，由于 n 的指定幂无界，增大门槛可使减去一后的极值数仍严格超过使用 c 的一半所得的下界。反向由加一立即得到。有限图的极值可由一个图达到。",
+      "definitions": "原文的 f 是强制所禁子图出现的最小边数。冻结稿用不含该子图的最大边数表述。Lean 以 Fin n 上的简单图、跨部邻接及边集基数表述同一极值关系。",
+      "hypotheses": "r 为至少二的整数，c 为严格正的实数，N 至少为一。固定 r 后选择 c 和 N，再考虑所有 n 至少为 N。",
+      "reviewer": "site-review-GcmRryGVJPzcuC-KDP7QZZbotRpZ5BC69edTc5nUQgA",
+      "scope": "审核对应 Erdős 题库第 714 题及 1981 年式 (3)。一般二部禁图的渐近常数与立方体的下界分别是同一节的式 (1) 和式 (2)。",
+      "source_statement": "1981 年作者存档第 6 页第 III 节第 2 项式 (3) 的原问是 “Is it true that” 后接 $f(n;K(r,r))>cn^{2-1/r}$。第 7 页给出该阶上界的归功。"
+    },
+    "dependencies": "原始问题以 1981 年作者存档 PDF 为准，图和计数由 Mathlib 的 SimpleGraph、嵌入、边集基数和实数幂承载。本次做固定源码的数学审读。",
+    "domains": "r 与 n 用自然数，约束分别为 r 至少为二、n 至少为正门槛。宿主图恰有 n 个顶点。幂、除法与严格边数比较在实数中。",
+    "nonvacuity": "每个 r 的整数尾段无限。空图说明避禁条件可满足，严格正的幂下界说明空图与固定边数无法完成要求。r 等于四也属于所要求的域。",
+    "preparer": "site-publication-4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01",
+    "reviewer": "site-review-GcmRryGVJPzcuC-KDP7QZZbotRpZ5BC69edTc5nUQgA",
+    "source_sha256": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7",
+    "target_digest": "b805e257003228709408aef2be4c161a3366c6bcb9f55f1ab6e75e861313a7e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Miklós Simonovits"
+    ],
+    "locator": "Section III, item 2, equation (3), author-archive PDF page 6, under “some of our favourite joint problems”. The upper-bound credit continues on PDF page 7.",
+    "path": "README.md",
+    "prior_credit": "Kővári, Sós and Turán conjectured the same lower-bound order for square zero–one matrices and established the general upper bound. Erdős reported an independent upper bound of the same order. W. G. Brown and, independently, Paul Erdős, Alfréd Rényi and Vera T. Sós established the sharp asymptotic for the four-cycle. Brown constructed the matching-order lower bound for part size three, and Zoltán Füredi obtained the matching leading upper bound.",
+    "revision": "4b9dc3155d094be1a5ce11cca05bd4fe7c95ca01",
+    "sha256": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7"
+  },
+  "source_digest": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7",
+  "sources": {
+    "README.md": {
+      "sha256": "4155599dfb5312f850c5494bc0ede640bc44c20db7b51757fabef6e2d2a434d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Erdos714.ContainsBalancedBiclique {n : ℕ} (r : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ f : (Fin r ⊕ Fin r) ↪ Fin n,\n    ∀ i j : Fin r, G.Adj (f (Sum.inl i)) (f (Sum.inr j))\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 2 ≤ r →\n    ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      ∃ G : SimpleGraph (Fin n),\n        ¬ Erdos714.ContainsBalancedBiclique r G ∧\n        c * (n : ℝ) ^ ((2 : ℝ) - 1 / (r : ℝ)) < (G.edgeSet.ncard : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "b805e257003228709408aef2be4c161a3366c6bcb9f55f1ab6e75e861313a7e7"
+  },
+  "target_id": "proposition"
+}
